@@ -1,9 +1,10 @@
-const CACHE_NAME = 'zenith-v4';
+const CACHE_NAME = 'zenith-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/css/style.css',
+  './assets/css/tailwind.css',
   './assets/js/app.js',
   './assets/js/router.js',
   './assets/js/store.js',
@@ -14,6 +15,12 @@ const CORE_ASSETS = [
   './assets/icons/icon-512.png',
   './assets/icons/favicon.png'
 ];
+
+const cacheResponse = async (request, response) => {
+  const cacheControl = response.headers.get('Cache-Control') || '';
+  if (!response.ok || request.headers.has('Authorization') || /private|no-store/i.test(cacheControl)) return;
+  await caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone())).catch(() => {});
+};
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -35,7 +42,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) return caches.delete(key);
+          if (key.startsWith('zenith-') && key !== CACHE_NAME) return caches.delete(key);
         })
       )
     )
@@ -53,34 +60,33 @@ self.addEventListener('fetch', (event) => {
 
   // Cross-origin (CDNs, Google Fonts, Tailwind) -> Network first with cache fallback
   if (url.origin !== location.origin) {
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
+    event.respondWith((async () => {
+      const cached = await caches.match(event.request);
+      try {
+        const response = await fetch(event.request);
+        await cacheResponse(event.request, response);
+        return response;
+      } catch {
+        return cached || Response.error();
+      }
+    })());
     return;
   }
 
   // Navigation requests: network-first so new deploys show up immediately,
   // falling back to the cached app shell only when offline.
   if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return networkResponse;
-        })
-        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
-    );
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request);
+        if (response?.ok && response.type === 'basic') {
+          await cacheResponse(event.request, response);
+        }
+        return response;
+      } catch {
+        return (await caches.match(event.request)) || (await caches.match(new URL('./index.html', self.registration.scope).href)) || Response.error();
+      }
+    })());
     return;
   }
 
@@ -88,10 +94,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        .then(async (networkResponse) => {
+          if (networkResponse?.ok && networkResponse.type === 'basic') {
+            await cacheResponse(event.request, networkResponse);
           }
           return networkResponse;
         })

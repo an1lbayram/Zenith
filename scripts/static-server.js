@@ -24,10 +24,17 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-    const requestPath = decodeURIComponent(req.url.split('?')[0]);
-    let filePath = path.join(root, requestPath === '/' ? '/index.html' : requestPath);
+    let requestPath;
+    try {
+        requestPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    } catch {
+        res.writeHead(400);
+        res.end('Bad request');
+        return;
+    }
+    const filePath = path.resolve(root, `.${requestPath === '/' ? '/index.html' : requestPath}`);
 
-    if (!filePath.startsWith(root)) {
+    if (filePath !== root && !filePath.startsWith(`${root}${path.sep}`)) {
         res.writeHead(403);
         res.end('Forbidden');
         return;

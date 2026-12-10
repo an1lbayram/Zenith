@@ -14,9 +14,11 @@ export const Router = {
             if (targetRoute === route) {
                 btn.classList.add('text-primary', 'bg-primary/10', 'font-bold');
                 btn.classList.remove('text-gray-500', 'dark:text-gray-400');
+                btn.setAttribute('aria-current', 'page');
             } else if (targetRoute) {
                 btn.classList.remove('text-primary', 'bg-primary/10', 'font-bold');
                 btn.classList.add('text-gray-500', 'dark:text-gray-400');
+                btn.removeAttribute('aria-current');
             }
         });
 

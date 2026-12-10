@@ -29,6 +29,29 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.dark :focus-visible {
+    outline-color: var(--color-secondary);
+}
+
+.dark [data-nav-route][aria-current="page"] {
+    color: var(--color-secondary);
+}
+
+.app-shell {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.app-shell > nav,
+.app-shell > main {
+    min-height: 0;
+}
+
 .dark body {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #090d16 100%);
 }
@@ -104,7 +127,7 @@ body {
 /* Drag over highlight for kanban */
 .drag-over {
     border-color: var(--color-primary) !important;
-    background-color: rgba(16, 185, 129, 0.08) !important;
+    background-color: rgb(var(--color-primary-rgb) / 0.08) !important;
 }
 
 /* Line clamp helpers */
@@ -113,4 +136,15 @@ body {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

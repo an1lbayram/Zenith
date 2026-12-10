@@ -15,7 +15,7 @@ export const Utils = {
 
     // Unique ID Generator
     generateId: () => {
-        return 'id_' + Date.now().toString(36) + Math.random().toString(36).substr(2, 6);
+        return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     },
 
     // Format Date with Relative Labels (Bugün, Yarın, Dün)

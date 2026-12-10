@@ -649,11 +649,14 @@ export const Views = {
         const svg = document.getElementById('pie-chart');
         const legend = document.getElementById('pie-legend');
         if (svg && legend) {
-            svg.innerHTML = '';
-            legend.innerHTML = '';
+            svg.replaceChildren();
+            legend.replaceChildren();
 
             if (tasks.length === 0) {
-                legend.innerHTML = '<span class="text-xs text-gray-400">Veri bulunmuyor</span>';
+                const empty = document.createElement('span');
+                empty.className = 'text-xs text-gray-400';
+                empty.textContent = 'Veri bulunmuyor';
+                legend.appendChild(empty);
             } else {
                 Object.entries(categories).forEach(([cat, count]) => {
                     const percentage = count / total;
@@ -672,12 +675,16 @@ export const Views = {
 
                     currentAngle += angle;
 
-                    legend.innerHTML += `
-                        <div class="flex items-center gap-1.5 text-xs font-semibold">
-                            <span class="w-3 h-3 rounded-full" style="background:${colors[cat] || '#94a3b8'}"></span>
-                            <span class="capitalize text-gray-700 dark:text-gray-300">${cat} (%${Math.round(percentage * 100)})</span>
-                        </div>
-                    `;
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center gap-1.5 text-xs font-semibold';
+                    const marker = document.createElement('span');
+                    marker.className = 'w-3 h-3 rounded-full';
+                    marker.style.background = colors[cat] || '#94a3b8';
+                    const label = document.createElement('span');
+                    label.className = 'capitalize text-gray-700 dark:text-gray-300';
+                    label.textContent = `${cat} (%${Math.round(percentage * 100)})`;
+                    row.append(marker, label);
+                    legend.appendChild(row);
                 });
             }
         }
@@ -690,11 +697,13 @@ export const Views = {
                 logCounts[l.dateStr] = (logCounts[l.dateStr] || 0) + 1;
             });
 
-            let heatmapHtml = '<div class="flex gap-1.5 justify-center">';
+            const heatmapGrid = document.createElement('div');
+            heatmapGrid.className = 'flex gap-1.5 justify-center';
             const today = new Date();
 
             for (let w = 11; w >= 0; w--) {
-                heatmapHtml += '<div class="flex flex-col gap-1.5">';
+                const week = document.createElement('div');
+                week.className = 'flex flex-col gap-1.5';
                 for (let d = 0; d < 7; d++) {
                     const cellDate = new Date(today);
                     cellDate.setDate(cellDate.getDate() - (w * 7 + (6 - d)));
@@ -706,12 +715,14 @@ export const Views = {
                     else if (count >= 2) bgClass = 'bg-primary/70';
                     else if (count === 1) bgClass = 'bg-primary/40';
 
-                    heatmapHtml += `<div title="${dateStr}: ${count} aktivite" class="w-3.5 h-3.5 rounded-md ${bgClass} transition-transform hover:scale-125 cursor-pointer"></div>`;
+                    const cell = document.createElement('div');
+                    cell.title = `${dateStr}: ${count} aktivite`;
+                    cell.className = `w-3.5 h-3.5 rounded-md ${bgClass} transition-transform hover:scale-125 cursor-pointer`;
+                    week.appendChild(cell);
                 }
-                heatmapHtml += '</div>';
+                heatmapGrid.appendChild(week);
             }
-            heatmapHtml += '</div>';
-            heatmap.innerHTML = heatmapHtml;
+            heatmap.replaceChildren(heatmapGrid);
         }
     },
 

@@ -49,15 +49,15 @@
     </div>
 
     <!-- Main Container -->
-    <div class="flex h-screen overflow-hidden">
+    <div class="app-shell flex h-screen overflow-hidden">
 
         <!-- Sidebar Navigation (Desktop & Tablet) -->
-        <nav data-testid="desktop-sidebar" class="hidden md:flex flex-col w-20 lg:w-64 glass-panel border-r z-20 transition-all duration-300">
+        <nav data-testid="desktop-sidebar" aria-label="Ana gezinme" class="hidden md:flex flex-col w-20 lg:w-64 glass-panel border-r z-20 transition-all duration-300">
             <!-- App Logo / Title -->
             <div class="p-6 flex items-center justify-center lg:justify-start gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-emerald-400 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-primary/30 cursor-pointer overflow-hidden p-0.5" onclick="app.router.navigate('dashboard')">
+                <button type="button" aria-label="Panele dön" class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-emerald-400 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-primary/30 cursor-pointer overflow-hidden p-0.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onclick="app.router.navigate('dashboard')">
                     <img src="assets/icons/favicon.png" alt="Zenith Clock Logo" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<span class=\'font-black text-xl\'>⏱️</span>'">
-                </div>
+                </button>
                 <div class="hidden lg:block">
                     <span class="font-extrabold text-xl tracking-tight text-gray-900 dark:text-white cursor-pointer" onclick="app.router.navigate('dashboard')">Zenith</span>
                     <a href="https://an1lbayram-github-io.vercel.app/" target="_blank" rel="noopener noreferrer" class="block text-[11px] text-primary font-bold hover:underline transition-colors mt-0.5">&lt;/&gt; Created by an1lbayram</a>
@@ -67,7 +67,7 @@
             <!-- Nav Links -->
             <div class="flex-1 py-4 flex flex-col gap-1.5 px-3 overflow-y-auto">
                 <button onclick="app.router.navigate('dashboard')" data-nav-route="dashboard"
-                    class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
+                    aria-label="Panel" aria-current="page" class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
                     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
@@ -77,7 +77,7 @@
                 </button>
 
                 <button onclick="app.router.navigate('tasks')" data-nav-route="tasks"
-                    class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
+                    aria-label="Görevler" class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
                     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4">
@@ -87,7 +87,7 @@
                 </button>
 
                 <button onclick="app.router.navigate('habits')" data-nav-route="habits"
-                    class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
+                    aria-label="Alışkanlıklar" class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
                     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -96,7 +96,7 @@
                 </button>
 
                 <button onclick="app.router.navigate('calendar')" data-nav-route="calendar"
-                    class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
+                    aria-label="Takvim" class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
                     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -105,7 +105,7 @@
                 </button>
 
                 <button onclick="app.router.navigate('shop')" data-nav-route="shop"
-                    class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
+                    aria-label="Ödül Marketi" class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
                     <svg class="w-5 h-5 flex-shrink-0 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
@@ -114,7 +114,7 @@
                 </button>
 
                 <button onclick="app.router.navigate('journal')" data-nav-route="journal"
-                    class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
+                    aria-label="Günlük ve Notlar" class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
                     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
@@ -123,7 +123,7 @@
                 </button>
 
                 <button onclick="app.router.navigate('focus')" data-nav-route="focus"
-                    class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
+                    aria-label="Odak Modu" class="nav-btn flex items-center gap-3.5 p-3 rounded-2xl hover:bg-primary/10 transition-all text-gray-600 dark:text-gray-300 font-semibold text-sm">
                     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -134,7 +134,7 @@
 
             <!-- User Profile & Level Widget -->
             <div class="p-4 border-t border-gray-200/50 dark:border-gray-700/50">
-                <div class="flex items-center gap-3 cursor-pointer p-2 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-colors" onclick="app.ui.openProfileModal()">
+                <button type="button" aria-label="Profil ve seviye bilgileri" class="w-full flex items-center gap-3 cursor-pointer p-2 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-colors text-left focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onclick="app.ui.openProfileModal()">
                     <div class="relative flex-shrink-0">
                         <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-md"
                             id="user-avatar">⚡</div>
@@ -145,33 +145,33 @@
                         <div class="text-sm font-bold text-gray-900 dark:text-white truncate" id="user-name">Kullanıcı</div>
                         <div class="text-xs text-primary font-semibold" id="user-xp">0 XP</div>
                     </div>
-                </div>
+                </button>
             </div>
         </nav>
 
         <!-- Main Content Area -->
         <main class="flex-1 flex flex-col relative overflow-hidden">
             <!-- Header Bar -->
-            <header class="h-16 glass-panel border-b flex items-center justify-between px-6 z-10">
-                <h1 class="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight" id="page-title">Genel Bakış</h1>
+            <header class="h-16 glass-panel border-b flex items-center justify-between px-3 md:px-6 z-10">
+                <h1 class="min-w-0 flex-1 truncate mr-2 text-xl font-extrabold text-gray-900 dark:text-white tracking-tight" id="page-title">Genel Bakış</h1>
 
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 md:gap-3 flex-shrink-0">
                     <!-- Color Themes -->
                     <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800/80 rounded-full p-1.5 border border-gray-200 dark:border-gray-700">
-                        <button onclick="app.ui.setTheme('emerald')" title="Emerald"
-                            class="w-4 h-4 rounded-full bg-emerald-500 hover:scale-125 transition-transform"></button>
-                        <button onclick="app.ui.setTheme('blue')" title="Blue"
-                            class="w-4 h-4 rounded-full bg-blue-500 hover:scale-125 transition-transform"></button>
-                        <button onclick="app.ui.setTheme('purple')" title="Purple"
-                            class="w-4 h-4 rounded-full bg-purple-500 hover:scale-125 transition-transform"></button>
-                        <button onclick="app.ui.setTheme('red')" title="Red"
-                            class="w-4 h-4 rounded-full bg-rose-500 hover:scale-125 transition-transform"></button>
-                        <button onclick="app.ui.setTheme('amber')" title="Amber"
-                            class="w-4 h-4 rounded-full bg-amber-500 hover:scale-125 transition-transform"></button>
+                        <button onclick="app.ui.setTheme('emerald')" aria-label="Zümrüt renk temasını seç" title="Emerald"
+                            class="w-6 h-6 sm:w-4 sm:h-4 rounded-full bg-emerald-500 hover:scale-125 transition-transform"></button>
+                        <button onclick="app.ui.setTheme('blue')" aria-label="Mavi renk temasını seç" title="Blue"
+                            class="w-6 h-6 sm:w-4 sm:h-4 rounded-full bg-blue-500 hover:scale-125 transition-transform"></button>
+                        <button onclick="app.ui.setTheme('purple')" aria-label="Mor renk temasını seç" title="Purple"
+                            class="w-6 h-6 sm:w-4 sm:h-4 rounded-full bg-purple-500 hover:scale-125 transition-transform"></button>
+                        <button onclick="app.ui.setTheme('red')" aria-label="Kırmızı renk temasını seç" title="Red"
+                            class="w-6 h-6 sm:w-4 sm:h-4 rounded-full bg-rose-500 hover:scale-125 transition-transform"></button>
+                        <button onclick="app.ui.setTheme('amber')" aria-label="Kehribar renk temasını seç" title="Amber"
+                            class="w-6 h-6 sm:w-4 sm:h-4 rounded-full bg-amber-500 hover:scale-125 transition-transform"></button>
                     </div>
 
                     <!-- Install App Button (shown via JS when installable) -->
-                    <button id="install-app-btn" onclick="app.pwa.install()" title="Uygulamayı Yükle"
+                    <button id="install-app-btn" onclick="app.pwa.install()" aria-label="Uygulamayı yükle" title="Uygulamayı Yükle"
                         class="hidden items-center gap-1.5 px-3 py-2 rounded-2xl bg-primary text-white text-xs font-bold hover:brightness-110 active:scale-95 transition-all shadow-md shadow-primary/30">
                         <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -181,7 +181,7 @@
                     </button>
 
                     <!-- Profile (mobile only, desktop uses sidebar widget) -->
-                    <button onclick="app.ui.openProfileModal()" title="Profil"
+                    <button onclick="app.ui.openProfileModal()" aria-label="Profil ve ayarlar" title="Profil"
                         class="md:hidden p-2 rounded-2xl hover:bg-gray-200/60 dark:hover:bg-gray-700/60 transition-colors text-gray-600 dark:text-gray-300">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -190,7 +190,7 @@
                     </button>
 
                     <!-- Dark Mode Toggle -->
-                    <button onclick="app.ui.toggleDarkMode()" title="Tema Değiştir"
+                    <button onclick="app.ui.toggleDarkMode()" aria-label="Açık ve koyu tema arasında geçiş yap" title="Tema Değiştir"
                         class="p-2 rounded-2xl hover:bg-gray-200/60 dark:hover:bg-gray-700/60 transition-colors text-gray-600 dark:text-gray-300">
                         <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -212,11 +212,11 @@
             </div>
 
             <!-- Mobile Bottom Navigation -->
-            <div data-testid="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 w-full glass-panel border-t z-30 shadow-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            <nav data-testid="mobile-bottom-nav" aria-label="Ana gezinme" class="md:hidden fixed bottom-0 left-0 w-full glass-panel border-t z-30 shadow-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))]">
                 <div class="relative flex items-center justify-between px-1.5 py-1.5">
                     <!-- Left Navigation Group (4 items) -->
                     <div class="flex-1 flex justify-around items-center pr-6">
-                        <button onclick="app.router.navigate('dashboard')" data-nav-route="dashboard"
+                        <button onclick="app.router.navigate('dashboard')" data-nav-route="dashboard" aria-label="Panel" aria-current="page"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-primary font-bold transition-all" title="Panel">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -226,7 +226,7 @@
                             <span>Panel</span>
                         </button>
 
-                        <button onclick="app.router.navigate('tasks')" data-nav-route="tasks"
+                        <button onclick="app.router.navigate('tasks')" data-nav-route="tasks" aria-label="Görevler"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-gray-500 dark:text-gray-400 transition-all" title="Görevler">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -236,7 +236,7 @@
                             <span>Görevler</span>
                         </button>
 
-                        <button onclick="app.router.navigate('habits')" data-nav-route="habits"
+                        <button onclick="app.router.navigate('habits')" data-nav-route="habits" aria-label="Alışkanlıklar"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-gray-500 dark:text-gray-400 transition-all" title="Alışkanlıklar">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -245,7 +245,7 @@
                             <span>Alışkanlık</span>
                         </button>
 
-                        <button onclick="app.router.navigate('calendar')" data-nav-route="calendar"
+                        <button onclick="app.router.navigate('calendar')" data-nav-route="calendar" aria-label="Takvim"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-gray-500 dark:text-gray-400 transition-all" title="Takvim">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -256,8 +256,8 @@
                     </div>
 
                     <!-- Center Floating Action Button (+) Perfectly Centered -->
-                    <button data-testid="add-task-trigger" onclick="app.ui.openQuickAdd()" title="Yeni Görev Ekle"
-                        class="absolute left-1/2 -translate-x-1/2 -top-5 flex flex-col items-center justify-center focus:outline-none z-40 group">
+                    <button data-testid="add-task-trigger" onclick="app.ui.openQuickAdd()" aria-label="Yeni görev ekle" title="Yeni Görev Ekle"
+                        class="absolute left-1/2 -translate-x-1/2 -top-5 flex flex-col items-center justify-center focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:ring-offset-2 rounded-full z-40 group">
                         <div class="w-12 h-12 rounded-full bg-primary shadow-xl shadow-primary/40 flex items-center justify-center text-white text-2xl font-black transform group-active:scale-90 group-hover:scale-105 transition-all">
                             +
                         </div>
@@ -265,7 +265,7 @@
 
                     <!-- Right Navigation Group (4 items) -->
                     <div class="flex-1 flex justify-around items-center pl-6">
-                        <button onclick="app.router.navigate('shop')" data-nav-route="shop"
+                        <button onclick="app.router.navigate('shop')" data-nav-route="shop" aria-label="Ödül Marketi"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-gray-500 dark:text-gray-400 transition-all" title="Ödül Marketi">
                             <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -274,7 +274,7 @@
                             <span>Market</span>
                         </button>
 
-                        <button onclick="app.router.navigate('journal')" data-nav-route="journal"
+                        <button onclick="app.router.navigate('journal')" data-nav-route="journal" aria-label="Günlük ve Notlar"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-gray-500 dark:text-gray-400 transition-all" title="Günlük & Notlar">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -283,7 +283,7 @@
                             <span>Günlük</span>
                         </button>
 
-                        <button onclick="app.router.navigate('focus')" data-nav-route="focus"
+                        <button onclick="app.router.navigate('focus')" data-nav-route="focus" aria-label="Odak Modu"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-gray-500 dark:text-gray-400 transition-all" title="Odak Modu">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -292,7 +292,7 @@
                             <span>Odak</span>
                         </button>
 
-                        <button onclick="app.ui.openProfileModal()"
+                        <button onclick="app.ui.openProfileModal()" aria-label="Profil ve ayarlar"
                             class="flex flex-col items-center text-[10px] gap-0.5 text-gray-500 dark:text-gray-400 hover:text-primary transition-all" title="Profil & Ayarlar">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -300,14 +300,13 @@
                             </svg>
                             <span>Profil</span>
                         </button>
-                    </div>
                 </div>
-            </div>
+            </nav>
         </main>
     </div>
 
     <!-- Desktop Global Floating Action Button (FAB) -->
-    <button data-testid="add-task-trigger" onclick="app.ui.openQuickAdd()" title="Yeni Görev Ekle"
+    <button data-testid="add-task-trigger" onclick="app.ui.openQuickAdd()" aria-label="Yeni görev ekle" title="Yeni Görev Ekle"
         class="hidden md:flex fixed bottom-8 right-8 w-14 h-14 bg-primary rounded-full shadow-2xl shadow-primary/50 items-center justify-center text-white text-2xl font-bold hover:scale-110 active:scale-95 transition-transform z-40">
         +
     </button>

@@ -44,6 +44,47 @@ const DEFAULT_DEMO_TASKS = [
     }
 ];
 
+const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const cleanText = (value, fallback = '', max = 2000) => typeof value === 'string' ? value.slice(0, max) : fallback;
+const validId = value => typeof value === 'string' && /^[\w-]{1,100}$/.test(value);
+const validDate = value => {
+    if (value === '') return true;
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
+const validTask = value => isRecord(value) && validId(value.id) && typeof value.title === 'string'
+    && ['todo', 'done', 'in-progress'].includes(value.status) && Array.isArray(value.subtasks);
+const normalizeState = (base, data) => {
+    if (!isRecord(data)) return base;
+    const tasks = Array.isArray(data.tasks) ? data.tasks.filter(validTask).slice(0, 10000).map(task => ({
+        ...task, title: cleanText(task.title, '', 300), notes: cleanText(task.notes, '', 4000),
+        category: cleanText(task.category, 'personal', 40), priority: ['low', 'normal', 'high', 'urgent'].includes(task.priority) ? task.priority : 'normal',
+        dueDate: validDate(task.dueDate) ? task.dueDate : '',
+        subtasks: task.subtasks.filter(sub => isRecord(sub) && validId(sub.id) && typeof sub.text === 'string').slice(0, 500)
+            .map(sub => ({ id: sub.id.slice(0, 100), text: cleanText(sub.text, '', 300), completed: sub.completed === true }))
+    })) : base.tasks;
+    const habits = Array.isArray(data.habits) ? data.habits.filter(h => isRecord(h) && validId(h.id) && typeof h.title === 'string').slice(0, 10000)
+        .map(h => ({ ...h, title: cleanText(h.title, '', 300), icon: cleanText(h.icon, '🌱', 16), category: cleanText(h.category, 'personal', 40),
+            streak: Number.isSafeInteger(h.streak) && h.streak >= 0 ? h.streak : 0,
+            completedDates: Array.isArray(h.completedDates) ? [...new Set(h.completedDates.filter(validDate))].slice(-5000) : [] })) : base.habits;
+    const rewards = Array.isArray(data.rewards) ? data.rewards.filter(r => isRecord(r) && validId(r.id) && typeof r.title === 'string' && Number.isSafeInteger(r.xpCost) && r.xpCost >= 0).slice(0, 1000)
+        .map(r => ({ ...r, title: cleanText(r.title, '', 300), icon: cleanText(r.icon, '🎁', 16) })) : base.rewards;
+    const journalEntries = isRecord(data.journalEntries) ? Object.fromEntries(Object.entries(data.journalEntries).filter(([date, entry]) => validDate(date) && isRecord(entry))
+        .slice(-1000).map(([date, entry]) => [date, { dateStr: date, mood: cleanText(entry.mood, '📝', 16), note: cleanText(entry.note, '', 4000) }])) : base.journalEntries;
+    const user = isRecord(data.user) ? data.user : {};
+    const settings = isRecord(data.settings) ? data.settings : {};
+    return { ...base, user: { ...base.user, name: cleanText(user.name, base.user.name, 80), avatar: cleanText(user.avatar, base.user.avatar, 16) },
+        settings: { ...base.settings, theme: ['emerald', 'blue', 'purple', 'red', 'amber'].includes(settings.theme) ? settings.theme : base.settings.theme,
+            darkMode: settings.darkMode === true, soundEnabled: settings.soundEnabled !== false }, tasks, habits, rewards, journalEntries,
+        activityLog: Array.isArray(data.activityLog) ? data.activityLog.filter(x => isRecord(x) && typeof x.id === 'string' && validDate(x.dateStr)).slice(0, 300) : base.activityLog,
+        achievements: Array.isArray(data.achievements)
+            ? base.achievements.map(item => ({ ...item, unlocked: data.achievements.some(a => isRecord(a) && a.id === item.id && a.unlocked === true) }))
+            : base.achievements,
+        xp: Number.isSafeInteger(data.xp) && data.xp >= 0 ? data.xp : base.xp,
+        level: Number.isSafeInteger(data.level) && data.level >= 1 ? data.level : base.level };
+};
+
 class Store {
     constructor() {
         this.state = {
@@ -74,19 +115,7 @@ class Store {
         try {
             const saved = localStorage.getItem('zenith_state_v3');
             if (saved) {
-                const parsed = JSON.parse(saved);
-                this.state = {
-                    ...this.state,
-                    ...parsed,
-                    user: { ...this.state.user, ...(parsed.user || {}) },
-                    settings: { ...this.state.settings, ...(parsed.settings || {}) },
-                    tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [...DEFAULT_DEMO_TASKS],
-                    habits: Array.isArray(parsed.habits) ? parsed.habits : [],
-                    rewards: Array.isArray(parsed.rewards) ? parsed.rewards : [...DEFAULT_REWARDS],
-                    journalEntries: (parsed.journalEntries && typeof parsed.journalEntries === 'object') ? parsed.journalEntries : {},
-                    activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog : [],
-                    achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [...INITIAL_ACHIEVEMENTS]
-                };
+                this.state = normalizeState(this.state, JSON.parse(saved));
             }
         } catch (e) {
             console.warn('Storage load fallback:', e);
@@ -231,7 +260,9 @@ class Store {
 
     calculateStreak(datesArray = []) {
         if (!datesArray.length) return 0;
-        const sorted = [...datesArray].sort((a, b) => new Date(b) - new Date(a));
+        // Set lookups keep this O(n) even for long habit histories; the old
+        // version re-scanned the sorted array on every day of the streak.
+        const dateSet = new Set(datesArray);
 
         let streak = 0;
         let checkDate = new Date();
@@ -240,15 +271,15 @@ class Store {
         checkDate.setDate(checkDate.getDate() - 1);
         const yesterdayStr = Utils.toISODateString(checkDate);
 
-        if (!sorted.includes(todayStr) && !sorted.includes(yesterdayStr)) {
+        if (!dateSet.has(todayStr) && !dateSet.has(yesterdayStr)) {
             return 0;
         }
 
-        let curr = sorted.includes(todayStr) ? new Date() : checkDate;
+        let curr = dateSet.has(todayStr) ? new Date() : checkDate;
 
         while (true) {
             const dateStr = Utils.toISODateString(curr);
-            if (sorted.includes(dateStr)) {
+            if (dateSet.has(dateStr)) {
                 streak++;
                 curr.setDate(curr.getDate() - 1);
             } else {
@@ -358,20 +389,7 @@ class Store {
             // Mirror loadFromStorage's per-field guards so a malformed/tampered
             // backup can't replace a required array/object with a scalar and
             // crash later renders (e.g. tasks.filter on a string).
-            this.state = {
-                ...this.state,
-                ...data,
-                user: { ...this.state.user, ...(data.user || {}) },
-                settings: { ...this.state.settings, ...(data.settings || {}) },
-                tasks: Array.isArray(data.tasks) ? data.tasks : this.state.tasks,
-                habits: Array.isArray(data.habits) ? data.habits : this.state.habits,
-                rewards: Array.isArray(data.rewards) ? data.rewards : this.state.rewards,
-                journalEntries: (data.journalEntries && typeof data.journalEntries === 'object' && !Array.isArray(data.journalEntries))
-                    ? data.journalEntries
-                    : this.state.journalEntries,
-                activityLog: Array.isArray(data.activityLog) ? data.activityLog : this.state.activityLog,
-                achievements: Array.isArray(data.achievements) ? data.achievements : this.state.achievements,
-            };
+            this.state = normalizeState(this.state, data);
             this.notify();
             return true;
         } catch (e) {

@@ -72,7 +72,7 @@ describe('task actions', () => {
         expect(task.category).toBe('personal');
     });
 
-    it('updateTask sets completedAt only on the todo -> done transition', () => {
+    it('updateTask records completedAt when a task transitions to done', () => {
         const task = store.addTask({ title: 'X' });
         store.updateTask(task.id, { status: 'done' });
 
@@ -308,12 +308,13 @@ describe('persistence', () => {
         expect(saved.tasks.some((t) => t.title === 'Kalıcı görev')).toBe(true);
     });
 
-    it('loadFromStorage falls back to defaults when tasks in storage are corrupt (not an array)', async () => {
+    it('loadFromStorage ignores corrupt tasks while preserving valid stored values', async () => {
         localStorage.setItem('zenith_state_v3', JSON.stringify({ tasks: 'not-an-array', xp: 5 }));
         vi.resetModules();
         const { store: reloaded } = await import('../assets/js/store.js');
 
         expect(Array.isArray(reloaded.state.tasks)).toBe(true);
+        expect(reloaded.state.tasks.map((task) => task.id)).toContain('demo_1');
         expect(reloaded.state.xp).toBe(5);
     });
 
@@ -346,5 +347,22 @@ describe('export / import', () => {
 
     it('importData rejects invalid JSON without throwing', () => {
         expect(store.importData('{ bozuk json')).toBe(false);
+    });
+
+    it('importData rejects a top-level array without changing the current state', () => {
+        const taskCount = store.state.tasks.length;
+
+        expect(store.importData('[]')).toBe(false);
+        expect(store.state.tasks).toHaveLength(taskCount);
+    });
+
+    it('a payload missing the achievements field does not re-lock already-unlocked achievements', () => {
+        store.addTask({ title: 'x' });
+        store.updateTask(store.state.tasks[0].id, { status: 'done' });
+        expect(store.state.achievements.find((a) => a.id === 'first_task').unlocked).toBe(true);
+
+        const ok = store.importData(JSON.stringify({ xp: 999 }));
+        expect(ok).toBe(true);
+        expect(store.state.achievements.find((a) => a.id === 'first_task').unlocked).toBe(true);
     });
 });

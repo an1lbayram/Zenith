@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 // Integration layer: Router + UI + Views + store wired together through real
 // DOM events, the way the browser actually drives them - as opposed to the
-// unit tests (single function) or component tests (single render function).
+// unit tests (single functions) or view tests (single render functions).
 let store, Router, UI, Views;
 
 const baseShell = () => `
@@ -117,6 +117,13 @@ describe('UI.showModal + form submission', () => {
         document.querySelector('.modal-close').click();
         const result = await promise;
         expect(result).toBeNull();
+    });
+
+    it('resolves with null when the backdrop is clicked', async () => {
+        const promise = UI.showModal('<p>Modal içeriği</p>');
+        document.getElementById('modal-backdrop').click();
+
+        await expect(promise).resolves.toBeNull();
     });
 });
 

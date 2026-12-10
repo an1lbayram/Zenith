@@ -46,4 +46,14 @@ test.describe('Responsive layout', () => {
         );
         expect(hasHorizontalScroll).toBe(false);
     });
+
+    test('navigation exposes the current route to assistive technology', async ({ page }) => {
+        await page.goto('/');
+
+        const currentRoute = page.locator('[data-nav-route]:visible[aria-current="page"]');
+        await expect(currentRoute).toHaveAttribute('data-nav-route', 'dashboard');
+        await page.locator('[data-nav-route="tasks"]:visible').first().click();
+        await expect(page.locator('[data-nav-route]:visible[aria-current="page"]'))
+            .toHaveAttribute('data-nav-route', 'tasks');
+    });
 });

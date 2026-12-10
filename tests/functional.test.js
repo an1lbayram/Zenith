@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { Utils } from '../assets/js/utils.js';
 
 // Functional QA: exercise real user-facing scenarios end to end through the
 // same `app.logic` entry points the onclick handlers in index.html call,
@@ -118,21 +119,27 @@ describe('Profile name updates (mobile blur-reliability regression)', () => {
         app.logic.autosaveProfileName('Mob');
         vi.advanceTimersByTime(400);
 
-        expect(input.value).toBe('Mob'); // untouched - updateProfileName (blur) owns normalization
+        expect(input.value).toBe('Mob'); // untouched - the updateProfileName change handler owns normalization
     });
 });
 
 describe('Habit lifecycle', () => {
-    it('toggleHabitDate for today awards +15 XP, sets a 1-day streak, and re-renders without throwing', () => {
+    it('toggleHabitDate for today awards +15 XP, sets a 1-day streak, and re-renders', async () => {
+        app.router.navigate('habits');
+        await flush();
         const habit = store.addHabit({ title: 'Su iç' });
         const xpBefore = store.state.xp;
 
-        expect(() => app.logic.toggleHabitDate(habit.id, '2026-08-13')).not.toThrow();
+        const today = Utils.toISODateString();
+        expect(() => app.logic.toggleHabitDate(habit.id, today)).not.toThrow();
 
         const updated = store.state.habits.find((h) => h.id === habit.id);
-        expect(updated.completedDates).toContain('2026-08-13');
-        expect(updated.streak).toBeGreaterThanOrEqual(0);
+        expect(updated.completedDates).toContain(today);
+        expect(updated.streak).toBe(1);
         expect(store.state.xp).toBe(xpBefore + 15);
+
+        await flush();
+        expect(document.getElementById('content-area').textContent).toContain('Su iç');
     });
 
     it('deleteHabit asks for confirmation and removes the habit when confirmed', () => {
@@ -204,10 +211,24 @@ describe('Daily journal', () => {
 });
 
 describe('Backup export', () => {
-    it('exportData triggers a download without throwing', () => {
+    it('exportData downloads a dated JSON backup and shows confirmation', () => {
         store.addTask({ title: 'Yedeklenecek' });
-        expect(() => app.logic.exportData()).not.toThrow();
-        expect(document.getElementById('toast-container').textContent).toContain('Yedek dosyası indirildi');
+        let downloadedLink;
+        const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:backup-test');
+        const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+            downloadedLink = this;
+        });
+
+        try {
+            expect(() => app.logic.exportData()).not.toThrow();
+            expect(createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
+            expect(downloadedLink.href).toBe('blob:backup-test');
+            expect(downloadedLink.download).toBe(`zenith_backup_${Utils.toISODateString()}.json`);
+            expect(document.getElementById('toast-container').textContent).toContain('Yedek dosyası indirildi');
+        } finally {
+            createObjectURL.mockRestore();
+            click.mockRestore();
+        }
     });
 });
 
