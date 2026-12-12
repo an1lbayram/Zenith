@@ -60,7 +60,11 @@
                 </button>
                 <div class="hidden lg:block">
                     <span class="font-extrabold text-xl tracking-tight text-gray-900 dark:text-white cursor-pointer" onclick="app.router.navigate('dashboard')">Zenith</span>
-                    <a href="https://an1lbayram-github-io.vercel.app/" target="_blank" rel="noopener noreferrer" class="block text-[11px] text-primary font-bold hover:underline transition-colors mt-0.5">&lt;/&gt; Created by an1lbayram</a>
+                    <div class="mt-1">
+                        <a class="credit-btn credit-btn-small" href="https://an1lbayram.vercel.app" target="_blank" rel="noopener noreferrer" data-testid="credit-link-header">
+                          <span class="credit-bracket">&lt;</span><span class="credit-label">Created by <span class="credit-name">an1lbayram</span></span><span class="credit-bracket">/&gt;</span><span class="credit-caret" aria-hidden="true"></span><span class="credit-line" aria-hidden="true"></span><span class="credit-sr">(yeni sekmede açılır)</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -207,8 +211,15 @@
             </header>
 
             <!-- Dynamic Route Content -->
-            <div id="content-area" class="flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-8 relative">
-                <!-- Injected via Router -->
+            <div id="content-scroll" class="flex-1 flex flex-col overflow-y-auto pb-24 md:pb-0 relative">
+                <div id="content-area" class="grow shrink-0 p-4 md:p-8 relative">
+                    <!-- Injected via Router -->
+                </div>
+                <footer class="zenith-credit-footer">
+                    <a class="credit-btn" href="https://an1lbayram.vercel.app" target="_blank" rel="noopener noreferrer" data-testid="credit-link-footer" data-credit-live>
+                      <span class="credit-bracket">&lt;</span><span class="credit-label">Created by <span class="credit-name">an1lbayram</span></span><span class="credit-bracket">/&gt;</span><span class="credit-caret" aria-hidden="true"></span><span class="credit-line" aria-hidden="true"></span><span class="credit-sr">(yeni sekmede açılır)</span>
+                    </a>
+                </footer>
             </div>
 
             <!-- Mobile Bottom Navigation -->

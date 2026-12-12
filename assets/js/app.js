@@ -2,6 +2,7 @@ import { store } from './store.js';
 import { UI } from './ui.js';
 import { Router } from './router.js';
 import { Utils } from './utils.js';
+import { initCreditLinks } from './credit-link.js';
 
 // PWA Install Prompt State
 let deferredInstallPrompt = null;
@@ -534,5 +535,7 @@ if ('serviceWorker' in navigator) {
         }
     });
 }
+
+initCreditLinks();
 
 export { app };

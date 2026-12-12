@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zenith-v5';
+const CACHE_NAME = 'zenith-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   './assets/js/ui.js',
   './assets/js/utils.js',
   './assets/js/views.js',
+  './assets/js/credit-link.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/favicon.png'
