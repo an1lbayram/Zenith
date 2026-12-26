@@ -17,7 +17,7 @@ export default [
         },
         rules: {
             'no-unused-vars': ['warn', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
-            // Utils.stopAmbientSound intentionally no-ops when a node is
+            // The ambient engine's dispose() intentionally no-ops when a node is
             // already stopped/disconnected/closed - that's expected, not a
             // bug to silence with a dead "// ignore" comment.
             'no-empty': ['error', { allowEmptyCatch: true }],

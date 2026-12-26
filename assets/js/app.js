@@ -251,6 +251,9 @@ const app = {
         ambientSound: 'none',
 
         initPomodoro: () => {
+            // The view is re-rendered on every visit; show the sound that is really set.
+            const soundSelect = document.getElementById('ambient-sound-select');
+            if (soundSelect) soundSelect.value = app.logic.ambientSound;
             app.logic.updateTimerDisplay();
         },
 
