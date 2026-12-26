@@ -134,11 +134,12 @@ Zenith/
 │   │   ├── icon-192.png
 │   │   └── icon-512.png
 │   └── js/
+│       ├── ambient.js      # Web Audio 20 Ortam Sesi Motoru
 │       ├── app.js          # Ana uygulama başlatıcı & event handlers
 │       ├── router.js       # SPA İstemci tarafı yönlendirici (Router)
 │       ├── store.js        # Reaktif Durum Yönetimi (State Store)
 │       ├── ui.js           # Toast, Modal & Bildirim bileşenleri
-│       ├── utils.js        # XSS Sanitization, Web Audio 20 Ortam Sesi Motoru
+│       ├── utils.js        # XSS Sanitization, tarih yardımcıları, uyarı sesleri
 │       └── views.js        # SPA Sayfa görünümleri (Dashboard, Tasks, Habits, Calendar, Shop, Journal, Focus)
 ```
 
